@@ -1,0 +1,104 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(120deg, #f0f7ff, #e8f9f1);
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(270deg, #1e90ff, #00c6ff, #1e90ff);
+  background-size: 600% 600%;
+  animation: gradientMove 8s ease infinite;
+  color: white;
+  padding: 22px;
+  font-size: 26px;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+@keyframes gradientMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* CARD GRID */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 25px;
+  padding: 35px;
+}
+
+/* CARD */
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(0,140,255,0.1), transparent);
+  transform: translateX(-100%);
+}
+
+.card:hover::before {
+  animation: shine 1s;
+}
+
+@keyframes shine {
+  to { transform: translateX(100%); }
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.2);
+}
+
+.card h3 {
+  margin: 10px 0;
+  font-size: 20px;
+  color: #333;
+}
+
+/* VALUE */
+.value {
+  font-size: 44px;
+  font-weight: bold;
+  margin-top: 10px;
+  animation: pop 0.8s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* SENSOR COLORS */
+.temp { color: #ff5733; }
+.hum { color: #1e90ff; }
+.mq135 { color: #28a745; }
+.mq6 { color: #ff9800; }
+.mq9 { color: #9c27b0; }
+.soil { color: #795548; }
+
+/* UNIT */
+.unit {
+  font-size: 16px;
+  color: gray;
+}

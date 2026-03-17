@@ -1,0 +1,73 @@
+#include <WiFi.h>
+#include <HTTPClient.h>
+
+const char* ssid = "yuvi";
+const char* password = "12345678";
+
+// Laptop IP (XAMPP running)
+String serverName = "http://10.169.160.122/iot/save_data.php";
+
+// Sensor pins
+#define MQ135_PIN 34
+#define MQ6_PIN   32
+#define MQ9_PIN   35
+#define SOIL_PIN  33
+
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(ssid, password);
+
+  Serial.print("Connecting to WiFi");
+
+  int retry = 0;
+  while (WiFi.status() != WL_CONNECTED && retry < 20) {
+    delay(500);
+    Serial.print(".");
+    retry++;
+  }
+
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.println("\nWiFi CONNECTED ✅");
+    Serial.print("ESP32 IP: ");
+    Serial.println(WiFi.localIP());
+  } else {
+    Serial.println("\n❌ WiFi FAILED");
+  }
+}
+
+void loop() {
+  if (WiFi.status() == WL_CONNECTED) {
+
+    int mq135 = analogRead(MQ135_PIN);
+    int mq6   = analogRead(MQ6_PIN);
+    int mq9   = analogRead(MQ9_PIN);
+    int soil  = analogRead(SOIL_PIN);
+
+    Serial.println("Sending Sensor Data...");
+    Serial.println(mq135);
+    Serial.println(mq6);
+    Serial.println(mq9);
+    Serial.println(soil);
+
+    HTTPClient http;
+
+    String url = serverName +
+      "?mq135=" + String(mq135) +
+      "&mq6="   + String(mq6) +
+      "&mq9="   + String(mq9) +
+      "&soil="  + String(soil);
+
+    Serial.println(url);
+
+    http.begin(url);
+    int code = http.GET();
+    Serial.print("HTTP Response: ");
+    Serial.println(code);
+    http.end();
+  }
+
+  delay(5000);
+}
