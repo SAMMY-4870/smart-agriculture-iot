@@ -138,13 +138,7 @@ CREATE TABLE sensor_data (
 
 ## 📷 Output
 
-### 🔧 Hardware Setup
-
-(Add your image here)
-
-### 📊 Web Dashboard
-
-(Add your dashboard screenshot here)
+<img width="1024" height="1536" alt="ChatGPT Image Mar 17, 2026, 07_34_24 PM" src="https://github.com/user-attachments/assets/2cb8c711-5bc4-4f28-a73f-fc4581bc0a0e" />
 
 ---
 
